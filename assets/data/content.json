@@ -2868,6 +2868,30 @@
   "a_copy": {
    "ko": "클릭하여 복사",
    "en": "Click to copy"
+  },
+  "b_now": {
+   "ko": "재직 중",
+   "en": "Currently"
+  },
+  "b_at_a_glance": {
+   "ko": "한눈에 보는 경력 지표",
+   "en": "Career at a glance"
+  },
+  "b_principles": {
+   "ko": "일하는 방식, 세 가지 원칙",
+   "en": "How I work — three principles"
+  },
+  "b_selected": {
+   "ko": "대표 프로젝트",
+   "en": "Selected projects"
+  },
+  "b_timeline": {
+   "ko": "회사별 경력",
+   "en": "Career timeline"
+  },
+  "b_view_case": {
+   "ko": "케이스 보기",
+   "en": "View case"
   }
  }
 }
