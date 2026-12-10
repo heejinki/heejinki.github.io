@@ -74,6 +74,9 @@
   });
 
   function afterRender() {
+    /* sync the pill with the language already applied */
+    applyLang(html.getAttribute('data-lang') || 'ko');
+
     /* header: language pill + mobile nav */
     document.querySelectorAll('.mag-lang').forEach(function (group) {
       group.onclick = function (e) {
