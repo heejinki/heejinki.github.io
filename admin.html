@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-theme="noir" data-layout="showcase">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관리자 · 김희진 포트폴리오</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F0F0F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" id="page-css" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/extra.css">
+<link rel="stylesheet" href="assets/css/layouts.css">
+</head>
+<body class="page-index is-editing">
+
+<div id="stage">
+  <main><div class="render-skeleton"><span></span><span></span><span></span></div></main>
+</div>
+
+<div class="ed-pagebar" role="toolbar" aria-label="관리자 도구">
+  <div class="ed-group" id="page-group">
+    <button type="button" class="ed-pbtn is-active" data-page="home">Home</button>
+    <button type="button" class="ed-pbtn" data-page="resume">Résumé</button>
+    <button type="button" class="ed-pbtn" data-page="career">Career</button>
+    <button type="button" class="ed-pbtn" data-page="portfolio">Portfolio</button>
+  </div>
+
+  <div class="ed-group">
+    <button type="button" class="ed-pbtn is-active" data-admin-lang="ko">KO</button>
+    <button type="button" class="ed-pbtn" data-admin-lang="en">EN</button>
+  </div>
+
+  <div class="ed-group" id="theme-group" aria-label="색상 테마">
+    <span class="ed-status" style="max-width:none">테마</span>
+    <div class="ed-swatches">
+      <button type="button" class="ed-swatch" data-theme-value="noir" title="Noir Amber" style="background:#0F0F0F"><span style="background:#E06D1A"></span></button>
+      <button type="button" class="ed-swatch" data-theme-value="cream" title="Editorial Cream" style="background:#F7F5F0"><span style="background:#C84B31"></span></button>
+      <button type="button" class="ed-swatch" data-theme-value="gold" title="Midnight Gold" style="background:#0D1321"><span style="background:#D4A353"></span></button>
+      <button type="button" class="ed-swatch" data-theme-value="forest" title="Deep Forest" style="background:#0E1713"><span style="background:#7FB069"></span></button>
+      <button type="button" class="ed-swatch" data-theme-value="cobalt" title="Charcoal Cobalt" style="background:#141416"><span style="background:#5B8DEF"></span></button>
+    </div>
+  </div>
+
+  <div class="ed-group" id="layout-group" aria-label="레이아웃">
+    <span class="ed-status" style="max-width:none">레이아웃</span>
+    <button type="button" class="ed-pbtn" data-layout-value="editorial">A · Index</button>
+    <button type="button" class="ed-pbtn" data-layout-value="split">B · Split</button>
+    <button type="button" class="ed-pbtn is-active" data-layout-value="showcase">C · Showcase</button>
+  </div>
+
+  <div class="ed-spacer"></div>
+
+  <div class="ed-group">
+    <span class="ed-status" id="conn-state">토큰 미연결</span>
+    <button type="button" class="ed-ghost" id="connect-btn">토큰 연결</button>
+    <button type="button" class="ed-ghost" id="view-btn">사이트 보기 ↗</button>
+    <button type="button" class="ed-save" id="save-btn">저장 및 사이트 반영</button>
+  </div>
+</div>
+<div class="ed-progress"><i id="progress-bar"></i></div>
+<div class="ed-toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="ed-sheet" id="token-sheet" hidden>
+  <div class="ed-sheet__box">
+    <h2>GitHub 토큰 연결</h2>
+    <p>사이트 내용은 GitHub 저장소에 저장됩니다. 아래 토큰을 한 번만 넣으면 이 브라우저에 기억됩니다.</p>
+    <ol style="padding-left:18px;font-size:13.5px;line-height:1.9;color:#B9B3A9;margin-bottom:14px">
+      <li><a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Portfolio+Admin" target="_blank" rel="noopener">토큰 만들기 페이지 열기 ↗</a></li>
+      <li><strong>Select scopes</strong>에서 <code style="color:#E06D1A">repo</code>가 체크돼 있는지 확인</li>
+      <li><strong>Generate token</strong> → <code style="color:#E06D1A">ghp_…</code>로 시작하는 값을 복사</li>
+    </ol>
+    <input type="password" id="token-input" placeholder="ghp_..." autocomplete="off" spellcheck="false">
+    <p id="token-error" style="color:#F87171;font-size:13px;min-height:18px"></p>
+    <div class="row">
+      <button type="button" class="ed-ghost" id="token-cancel">닫기</button>
+      <button type="button" class="ed-save" id="token-save">연결</button>
+    </div>
+  </div>
+</div>
+
+<div class="ed-sheet" id="result-sheet" hidden>
+  <div class="ed-sheet__box">
+    <h2 id="result-title">저장 완료</h2>
+    <div id="result-body" style="font-size:14px;line-height:1.8;color:#D6D1C8;margin-bottom:18px"></div>
+    <div class="row"><button type="button" class="ed-save" id="result-close">확인</button></div>
+  </div>
+</div>
+
+<input type="file" id="file-picker" accept="image/*" hidden>
+
+<script>window.__ADMIN__ = true;</script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
