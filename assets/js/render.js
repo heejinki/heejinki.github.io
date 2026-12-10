@@ -6,6 +6,9 @@
 
   var OPT = { lang: 'ko', edit: false };
   var DATA = {};
+  var LAYOUT = 'showcase';
+
+  function isA() { return LAYOUT === 'editorial'; }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -89,7 +92,8 @@
     var nav = [['index.html', 'nav_home', 'home'], ['resume.html', 'nav_resume', 'resume'],
                ['career.html', 'nav_career', 'career'], ['portfolio.html', 'nav_portfolio', 'portfolio']];
     return '<header class="mag-header" role="banner">' +
-      '<div class="mag-header__brand"><a href="index.html" aria-label="홈"><span class="dot" aria-hidden="true">●</span></a></div>' +
+      '<div class="mag-header__brand"><a href="index.html" aria-label="홈"><span class="dot" aria-hidden="true">●</span>' +
+          '<span class="a-brand-name">' + esc(c.meta.name_ko) + '</span></a></div>' +
       '<nav class="mag-header__nav" aria-label="주요 메뉴">' +
         nav.map(function (n) {
           return '<a href="' + n[0] + '"' + (n[2] === page ? ' aria-current="true"' : '') + '>' + U(n[1]) + '</a>';
@@ -649,14 +653,530 @@
     return indicator + '<main>' + hero + overview + caseHtml + how + closing + '</main>' + lightbox;
   }
 
+  /* ═════════════════════════════════════════════
+     LAYOUT A · "Circle Studio"
+     Full-screen circular hero, pill badges, rounded cards,
+     floating pill index. Same content.json, same data-edit paths.
+     ═════════════════════════════════════════════ */
+
+  function aHead(labelKey, titleHtml) {
+    return '<div class="a-sec__head">' +
+      '<span class="a-kicker">' + U(labelKey) + '</span>' +
+      '<h2 class="a-sec__title">' + titleHtml + '</h2></div>';
+  }
+
+  function aPhotoCircle(c, cls) {
+    return '<div class="a-hero__photo ' + (cls || '') + ' ed-photo">' +
+      img('home.intro.portrait', c.home.intro.portrait, c.meta.name_ko + ' 프로필 사진') +
+      imgBar('home.intro.portrait', '프로필 사진 교체') + '</div>';
+  }
+
+  function aFloat(c, page) {
+    if (!isA()) return '';
+    var pages = [['index.html', 'nav_home', 'home'], ['resume.html', 'nav_resume', 'resume'],
+                 ['career.html', 'nav_career', 'career'], ['portfolio.html', 'nav_portfolio', 'portfolio']];
+    var sections = {
+      home: [['hero', 'a_profile'], ['intro', 'a_about'], ['toc', 'a_contents'], ['contact', 'a_contact']],
+      resume: [['profile', 'a_profile'], ['brands', 'a_brands'], ['numbers', 'a_numbers'], ['strengths', 'a_strengths'],
+               ['experience', 'a_experience'], ['education', 'a_education'], ['more', 'a_credentials']],
+      career: [['highlights', 'a_highlights'], ['overview', 'a_company'], ['detail', 'a_projects']],
+      portfolio: [['hero', 'a_profile'], ['overview', 'a_overview'], ['case-studies', 'a_cases'],
+                  ['how-i-work', 'a_how'], ['closing', 'a_contact']]
+    };
+    var secs = sections[page] || [];
+    return '<nav class="a-float" aria-label="섹션 및 페이지 이동">' +
+      '<div class="a-float__sections">' + secs.map(function (s) {
+        return '<a href="#' + s[0] + '" data-target="' + s[0] + '">' + U(s[1]) + '</a>';
+      }).join('') + '</div>' +
+      '<div class="a-float__pages">' + pages.map(function (p) {
+        return '<a href="' + p[0] + '"' + (p[2] === page ? ' class="is-current" aria-current="page"' : '') + '>' + U(p[1]) + '</a>';
+      }).join('') + '</div></nav>';
+  }
+
+  function aContactGrid(c) {
+    var m = c.meta;
+    function hint() {
+      return '<span class="a-contact__hint"><span class="a-contact__hint-default">' + U('a_copy') + '</span>' +
+        '<span class="a-contact__hint-done">' + U('copied') + '</span></span>';
+    }
+    return '<div class="a-contact">' +
+      '<button type="button" class="a-contact__card" data-copy="' + esc(m.email) + '">' +
+        '<span class="a-contact__label">' + U('lbl_email') + '</span>' +
+        '<span class="a-contact__value">' + T('meta.email', 'meta.email', m.email, m.email) + '</span>' + hint() + '</button>' +
+      '<button type="button" class="a-contact__card" data-copy="' + esc(m.phone) + '">' +
+        '<span class="a-contact__label">' + U('lbl_phone') + '</span>' +
+        '<span class="a-contact__value">' + T('meta.phone', 'meta.phone', m.phone, m.phone) + '</span>' + hint() + '</button>' +
+      '<a class="a-contact__card" href="portfolio.html">' +
+        '<span class="a-contact__label">' + U('label_portfolio') + '</span>' +
+        '<span class="a-contact__value">' + T('meta.domain', 'meta.domain', m.domain, m.domain) + '/portfolio ↗</span></a>' +
+      '<div class="a-contact__card a-contact__card--static">' +
+        '<span class="a-contact__label">' + U('lbl_based') + '</span>' +
+        '<span class="a-contact__value">' + T('meta.location_ko', 'meta.location_en', m.location_ko, m.location_en) + '</span></div>' +
+      '</div>';
+  }
+
+  /* ── HOME · A ── */
+  function homeA(c) {
+    var m = c.meta, h = c.home;
+
+    var lines = '';
+    (h.cover.lines_ko || []).forEach(function (t, i) {
+      if (OPT.edit) {
+        var useEn = OPT.lang === 'en' && (h.cover.lines_en || [])[i];
+        lines += '<span class="a-hero__line" data-edit="' + esc(useEn ? 'home.cover.lines_en.' + i : 'home.cover.lines_ko.' + i) +
+          '" contenteditable="true" spellcheck="false">' + raw(useEn ? h.cover.lines_en[i] : t) + '</span>';
+      } else {
+        lines += '<span class="a-hero__line" data-lang-ko>' + dot(t) + '</span>' +
+                 '<span class="a-hero__line" data-lang-en>' + dot((h.cover.lines_en || [])[i] || '') + '</span>';
+      }
+    });
+
+    var proof = (h.cover.proof_ko || []).map(function (t, i) {
+      return '<li>' + T('home.cover.proof_ko.' + i, 'home.cover.proof_en.' + i, t, (h.cover.proof_en || [])[i]) + '</li>';
+    }).join('');
+
+    var hero = '<section class="a-hero" id="hero">' +
+      '<div class="a-hero__inner">' + aPhotoCircle(c, 'a-hero__photo--lg') +
+        '<div class="a-hero__text">' +
+          '<span class="a-tag">' + T('home.cover.byline_label', 'home.cover.byline_label', h.cover.byline_label || m.role, h.cover.byline_label || m.role) + '</span>' +
+          '<h1 class="a-hero__name">' + T('meta.name_ko', 'meta.name_en', m.name_ko, m.name_en) + '</h1>' +
+          (OPT.edit ? '' : '<p class="a-hero__name-en" data-lang-ko>' + esc(m.name_en) + '</p>') +
+          '<div class="a-hero__lines">' + lines + '</div>' +
+          '<p class="a-hero__sub">' + T('home.cover.sub_ko', 'home.cover.sub_en', h.cover.sub_ko, h.cover.sub_en) + '</p>' +
+          '<ul class="a-hero__proof" aria-label="핵심 지표">' + proof + '</ul>' +
+          '<div class="a-hero__brands">' + T('home.cover.brands', 'home.cover.brands', h.cover.brands, h.cover.brands) + '</div>' +
+        '</div></div>' +
+      '<a class="a-scroll" href="#intro" aria-label="아래로"><span>' + U('a_scroll') + '</span><i aria-hidden="true"></i></a>' +
+      '</section>';
+
+    var introBody = OPT.edit
+      ? '<div class="a-about__body">' + Litems('home.intro.body_ko', 'home.intro.body_en', h.intro.body_ko, h.intro.body_en, 'p') +
+        '<p class="a-about__land">' + T('home.intro.land_ko', 'home.intro.land_en', h.intro.land_ko, h.intro.land_en) + '</p></div>'
+      : '<div class="a-about__body" data-lang-ko>' + (h.intro.body_ko || []).map(function (t) { return '<p>' + raw(t) + '</p>'; }).join('') +
+        '<p class="a-about__land">' + raw(h.intro.land_ko) + '</p></div>' +
+        '<div class="a-about__body" data-lang-en>' + (h.intro.body_en || []).map(function (t) { return '<p>' + raw(t) + '</p>'; }).join('') +
+        '<p class="a-about__land">' + raw(h.intro.land_en) + '</p></div>';
+
+    var intro = '<section class="a-sec" id="intro"><div class="a-wrap">' +
+      aHead('a_about', raw(h.intro.title) + '<span class="accent">.</span>') +
+      '<div class="a-card a-about">' +
+        '<div class="a-about__head">' +
+          '<h3 class="a-about__name">' + T('home.intro.name_ko', 'home.intro.name_en', h.intro.name_ko, h.intro.name_en) + '<span class="accent">.</span></h3>' +
+          '<p class="a-about__role">' + T('home.intro.role', 'home.intro.role', h.intro.role, h.intro.role) + '</p>' +
+        '</div>' + introBody +
+      '</div></div></section>';
+
+    var toc = '<section class="a-sec" id="toc"><div class="a-wrap">' +
+      aHead('a_contents', U('index_word') + '<span class="accent">.</span>') +
+      '<ol class="a-toc" role="list">' + (h.toc || []).map(function (t) {
+        var href = t.modal ? '#contact' : t.href;
+        return '<li><a class="a-toc__card" href="' + esc(href) + '">' +
+          '<span class="a-toc__num">' + esc(t.num) + '</span>' +
+          '<span class="a-toc__title">' + esc(t.title) + '<span class="accent">.</span></span>' +
+          '<span class="a-toc__arrow" aria-hidden="true">↗</span></a></li>';
+      }).join('') + '</ol></div></section>';
+
+    var contact = '<section class="a-sec" id="contact"><div class="a-wrap">' +
+      aHead('a_contact', U('contact_card') + '<span class="accent">.</span>') +
+      aContactGrid(c) +
+      '<div class="a-contact__foot">' +
+        '<span class="a-contact__status"><i class="a-dot" aria-hidden="true"></i>' +
+          T('home.contact.status_ko', 'home.contact.status_en', h.contact.status_ko, h.contact.status_en) + '</span>' +
+        '<span class="a-contact__sign">' + T('meta.name_ko', 'meta.name_en', m.name_ko, m.name_en) + ' · ' +
+          T('meta.role', 'meta.role', m.role, m.role) + '</span>' +
+      '</div>' +
+      '<div class="contact-toast" id="contact-toast" aria-live="polite">' + U('email_copied') + '</div>' +
+      '</div></section>';
+
+    return hero + intro + toc + contact;
+  }
+
+  /* ── SHARED HERO · A (Résumé / Career / Portfolio) ── */
+  function coverA(c, titleKey, targetId) {
+    var m = c.meta;
+    return '<section class="a-hero a-hero--sub" id="top">' +
+      '<div class="a-hero__inner">' + aPhotoCircle(c, 'a-hero__photo--sm') +
+        '<div class="a-hero__text">' +
+          '<span class="a-tag">' + T('meta.role', 'meta.role', m.role, m.role) + '</span>' +
+          '<h1 class="a-hero__name a-hero__name--sub">' + U(titleKey) + '</h1>' +
+          (OPT.edit ? '' : '<p class="a-hero__name-en" data-lang-ko>' + esc(m.name_ko) + ' · ' + esc(m.name_en) + '</p>') +
+          '<p class="a-hero__sub a-hero__sub--tight">' + T('meta.location_ko', 'meta.location_en', m.location_ko, m.location_en) +
+            ' · ' + esc(m.year) + '</p>' +
+          '<a class="a-pill a-pill--link" href="portfolio.html">' +
+            T('meta.domain', 'meta.domain', m.domain, m.domain) + '/portfolio ↗</a>' +
+        '</div></div>' +
+      '<a class="a-scroll" href="#' + targetId + '" aria-label="아래로"><span>' + U('a_scroll') + '</span><i aria-hidden="true"></i></a>' +
+      '</section>';
+  }
+
+  /* ── RÉSUMÉ · A ── */
+  function resumeA(c) {
+    var r = c.resume;
+
+    var profile = '<section class="a-sec" id="profile"><div class="a-wrap">' +
+      aHead('a_profile', U('sec_profile') + '<span class="accent">.</span>') +
+      '<div class="a-card a-profile">' +
+        '<p class="a-profile__hook">' + T('resume.profile.hook_ko', 'resume.profile.hook_en', r.profile.hook_ko, r.profile.hook_en) + '</p>' +
+        '<div class="a-profile__body">' + (OPT.edit
+          ? Litems('resume.profile.body_ko', 'resume.profile.body_en', r.profile.body_ko, r.profile.body_en, 'p')
+          : '<div data-lang-ko>' + (r.profile.body_ko || []).map(function (t) { return '<p>' + raw(t) + '</p>'; }).join('') + '</div>' +
+            '<div data-lang-en>' + (r.profile.body_en || []).map(function (t) { return '<p>' + raw(t) + '</p>'; }).join('') + '</div>') +
+        '</div></div></div></section>';
+
+    var brands = '<section class="a-sec" id="brands"><div class="a-wrap">' +
+      aHead('a_brands', U('sec_brands') + '<span class="accent">.</span>') +
+      '<div class="a-grid a-grid--3">' + (r.brands || []).map(function (b, i) {
+        var p = 'resume.brands.' + i;
+        return '<div class="a-card a-brand ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<div class="a-brand__mark"><span class="brand-mark' + (b.mark_style === 'ko' ? ' brand-mark--ko' : '') + '">' + raw(b.mark) + '</span></div>' +
+          '<div class="a-brand__name">' + T(p + '.name', p + '.name', b.name, b.name) +
+            (has(b.name_sub) ? '<span class="a-brand__sub">' + T(p + '.name_sub', p + '.name_sub', b.name_sub, b.name_sub) + '</span>' : '') + '</div>' +
+          '<div class="a-brand__period">' + T(p + '.period_ko', p + '.period_en', b.period_ko, b.period_en) + '</div>' +
+          '<div class="a-brand__projects">' + T(p + '.projects_ko', p + '.projects_en', b.projects_ko, b.projects_en) + '</div>' +
+          (has(b.note) ? '<div class="a-brand__note">' + T(p + '.note', p + '.note', b.note, b.note) + '</div>' : '') +
+          '</div>';
+      }).join('') + '</div>' + addBlock('resume.brands', '브랜드 카드') + '</div></section>';
+
+    var numbers = '<section class="a-sec" id="numbers"><div class="a-wrap">' +
+      aHead('a_numbers', U('sec_numbers') + '<span class="accent">.</span>') +
+      '<div class="a-grid a-grid--3 a-metrics">' + (r.numbers || []).map(function (n, i) {
+        var p = 'resume.numbers.' + i;
+        return '<div class="a-metric ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<div class="a-metric__value">' + T(p + '.value_ko', p + '.value_en', n.value_ko, n.value_en) + '</div>' +
+          '<div class="a-metric__label">' + T(p + '.label_ko', p + '.label_en', n.label_ko, n.label_en) + '</div></div>';
+      }).join('') + '</div>' + addBlock('resume.numbers', '숫자') + '</div></section>';
+
+    var strengths = '<section class="a-sec" id="strengths"><div class="a-wrap">' +
+      aHead('a_strengths', U('sec_strengths') + '<span class="accent">.</span>') +
+      '<div class="a-list">' + (r.strengths || []).map(function (s, i) {
+        var p = 'resume.strengths.' + i;
+        return '<div class="a-row ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<span class="a-row__num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<div class="a-row__body"><h3 class="a-row__title">' + T(p + '.head', p + '.head', s.head, s.head) + '</h3>' +
+          '<p class="a-row__desc">' + T(p + '.desc_ko', p + '.desc_en', s.desc_ko, s.desc_en) + '</p></div></div>';
+      }).join('') + '</div>' + addBlock('resume.strengths', '강점') + '</div></section>';
+
+    var jobs = '<section class="a-sec" id="experience"><div class="a-wrap">' +
+      aHead('a_experience', U('sec_experience') + '<span class="accent">.</span>') +
+      '<div class="a-tl">' + (r.jobs || []).map(function (j, i) {
+        var p = 'resume.jobs.' + i;
+        function list(koKey, enKey, cls) {
+          var ko = j[koKey], en = j[enKey];
+          if ((!ko || !ko.length) && (!en || !en.length) && !OPT.edit) return '';
+          return '<ul class="a-tl__list ' + (cls || '') + '">' + Litems(p + '.' + koKey, p + '.' + enKey, ko, en) + '</ul>';
+        }
+        return '<article class="a-tl__item ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<div class="a-tl__period">' + T(p + '.period_ko', p + '.period_en', j.period_ko, j.period_en) + '</div>' +
+          '<h3 class="a-tl__company">' + esc(j.company) + '</h3>' +
+          '<p class="a-tl__meta">' + T(p + '.company_ko', p + '.company_en', j.company_ko, j.company_en) +
+            '<span class="a-tl__sep">·</span>' + T(p + '.role_ko', p + '.role_en', j.role_ko, j.role_en) + '</p>' +
+          list('duties_ko', 'duties_en', 'a-tl__list--duty') +
+          list('results_ko', 'results_en', 'a-tl__list--result') +
+          (((j.chips_ko && j.chips_ko.length) || (j.chips_en && j.chips_en.length) || OPT.edit) ?
+            '<ul class="a-chips">' + Litems(p + '.chips_ko', p + '.chips_en', j.chips_ko, j.chips_en) + '</ul>' : '') +
+          '</article>';
+      }).join('') + '</div>' + addBlock('resume.jobs', '경력') + '</div></section>';
+
+    var edu = '<section class="a-sec" id="education"><div class="a-wrap">' +
+      aHead('a_education', U('sec_education') + '<span class="accent">.</span>') +
+      '<div class="a-list">' + (r.education || []).map(function (e, i) {
+        var p = 'resume.education.' + i;
+        return '<div class="a-row ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<span class="a-row__num">' + T(p + '.meta', p + '.meta', e.meta, e.meta) + '</span>' +
+          '<div class="a-row__body"><h3 class="a-row__title">' + T(p + '.title_ko', p + '.title_en', e.title_ko, e.title_en) + '</h3>' +
+          '<p class="a-row__desc">' + T(p + '.sub_ko', p + '.sub_en', e.sub_ko, e.sub_en) + '</p></div></div>';
+      }).join('') + '</div>' + addBlock('resume.education', '학력') + '</div></section>';
+
+    var certs = '<section class="a-sec" id="more"><div class="a-wrap">' +
+      aHead('a_credentials', U('sec_more') + '<span class="accent">.</span>') +
+      '<div class="a-list">' + (r.certs || []).map(function (x, i) {
+        var p = 'resume.certs.' + i;
+        return '<div class="a-row ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<span class="a-row__num">' + T(p + '.meta', p + '.meta', x.meta, x.meta) + '</span>' +
+          '<div class="a-row__body"><h3 class="a-row__title">' + T(p + '.name_ko', p + '.name_en', x.name_ko, x.name_en) + '</h3>' +
+          (has(x.sub) ? '<p class="a-row__desc">' + T(p + '.sub', p + '.sub', x.sub, x.sub) + '</p>' : '') + '</div></div>';
+      }).join('') + '</div>' + addBlock('resume.certs', '자격·관심') + '</div></section>';
+
+    var next = '<section class="a-sec a-sec--last" id="next"><div class="a-wrap"><div class="a-card a-cta">' +
+      '<p class="a-kicker">' + U('want_more') + '</p>' +
+      '<p class="a-cta__copy">' + T('resume.next.copy_ko', 'resume.next.copy_en', r.next.copy_ko, r.next.copy_en) + '</p>' +
+      '<div class="a-cta__row">' +
+        '<a class="a-pill a-pill--solid" href="career.html">→ ' + U('btn_career') + '</a>' +
+        '<a class="a-pill a-pill--solid" href="portfolio.html">→ ' + U('btn_portfolio') + '</a>' +
+        '<a class="a-pill" href="index.html">← ' + U('btn_home') + '</a>' +
+      '</div></div></div></section>';
+
+    return coverA(c, 'nav_resume', 'profile') + profile + brands + numbers + strengths + jobs + edu + certs + next;
+  }
+
+  /* ── CAREER · A ── */
+  function projectA(p, path) {
+    function row(keyBase, labelKey) {
+      var koList = p[keyBase + '_ko'], enList = p[keyBase + '_en'];
+      if ((!koList || !koList.length) && (!enList || !enList.length) && !OPT.edit) return '';
+      return '<div class="a-proj__row"><span class="a-proj__label">' + U(labelKey) + '</span>' +
+        '<ul class="a-proj__list">' + Litems(path + '.' + keyBase + '_ko', path + '.' + keyBase + '_en', koList, enList) + '</ul></div>';
+    }
+    return '<div class="a-proj ed-block" data-block="' + esc(path) + '">' + tools(path) +
+      '<div class="a-proj__head"><h4 class="a-proj__title">' + T(path + '.title_ko', path + '.title_en', p.title_ko, p.title_en) + '</h4>' +
+      ((has(p.date_ko) || has(p.date_en) || OPT.edit) ?
+        '<span class="a-proj__date">' + T(path + '.date_ko', path + '.date_en', p.date_ko, p.date_en) + '</span>' : '') + '</div>' +
+      row('mission', 'proj_mission') + row('exec', 'proj_exec') + row('own', 'proj_own') + row('result', 'proj_result') +
+      '</div>';
+  }
+
+  function careerA(c) {
+    var k = c.career, hl = k.highlights;
+
+    var content = (hl.content_ko || []).map(function (it, i) {
+      var en = (hl.content_en || [])[i] || { text: '', subs: [] };
+      if (OPT.edit) {
+        var useEn = OPT.lang === 'en';
+        var p = useEn ? 'career.highlights.content_en.' + i : 'career.highlights.content_ko.' + i;
+        var item = useEn ? en : it;
+        var subs = (item.subs || []).map(function (s, j) {
+          return '<li data-edit="' + esc(p + '.subs.' + j) + '" contenteditable="true" spellcheck="false">' + raw(s) + '</li>';
+        }).join('');
+        return '<li data-edit="' + esc(p + '.text') + '" contenteditable="true" spellcheck="false">' + raw(item.text) +
+          (subs ? '<ul class="a-nest">' + subs + '</ul>' : '') + '</li>';
+      }
+      return '<li data-lang-ko>' + raw(it.text) + ((it.subs && it.subs.length) ? '<ul class="a-nest">' + it.subs.map(function (s) { return '<li>' + raw(s) + '</li>'; }).join('') + '</ul>' : '') + '</li>' +
+        '<li data-lang-en>' + raw(en.text) + ((en.subs && en.subs.length) ? '<ul class="a-nest">' + en.subs.map(function (s) { return '<li>' + raw(s) + '</li>'; }).join('') + '</ul>' : '') + '</li>';
+    }).join('');
+
+    var highlights = '<section class="a-sec" id="highlights"><div class="a-wrap">' +
+      aHead('a_highlights', U('sec_highlights') + '<span class="accent">.</span>') +
+      '<div class="a-card">' +
+        '<ul class="a-lead ed-block" data-block="career.highlights.content_ko">' + tools('career.highlights.content_ko') + content + '</ul>' +
+        '<div class="a-split"><span class="a-kicker">' + U('label_results') + '</span>' +
+          '<ul class="a-chips a-chips--lg">' + Litems('career.highlights.results_ko', 'career.highlights.results_en', hl.results_ko, hl.results_en) + '</ul></div>' +
+      '</div></div></section>';
+
+    var overview = '<section class="a-sec" id="overview"><div class="a-wrap">' +
+      aHead('a_company', U('sec_company') + '<span class="accent">.</span>') +
+      '<div class="a-tl">' + (k.overview || []).map(function (o, i) {
+        var p = 'career.overview.' + i;
+        return '<article class="a-tl__item ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          '<div class="a-tl__period">' + T(p + '.period_ko', p + '.period_en', o.period_ko, o.period_en) + '</div>' +
+          '<h3 class="a-tl__company">' + T(p + '.name', p + '.name', o.name, o.name) + '</h3>' +
+          '<ul class="a-tl__list">' + Litems(p + '.bullets_ko', p + '.bullets_en', o.bullets_ko, o.bullets_en) + '</ul></article>';
+      }).join('') + '</div>' + addBlock('career.overview', '회사') + '</div></section>';
+
+    var detail = '<section class="a-sec" id="detail"><div class="a-wrap">' +
+      aHead('a_projects', U('sec_detail') + '<span class="accent">.</span>') +
+      (k.companies || []).map(function (co, ci) {
+        var cp = 'career.companies.' + ci;
+        var inner = '';
+        (co.phases || []).forEach(function (ph, pi) {
+          var php = cp + '.phases.' + pi;
+          inner += '<div class="a-phase ed-block" data-block="' + esc(php) + '">' + tools(php) +
+            '<div class="a-phase__head"><span class="a-phase__name">' + T(php + '.name_ko', php + '.name_en', ph.name_ko, ph.name_en) + '</span>' +
+            '<span class="a-phase__date">' + T(php + '.date', php + '.date', ph.date, ph.date) + '</span></div>' +
+            '<div class="a-phase__body">';
+          (ph.projects || []).forEach(function (pr, ri) { inner += projectA(pr, php + '.projects.' + ri); });
+          inner += addBlock(php + '.projects', '프로젝트') + '</div></div>';
+        });
+        inner += '<div class="a-phase__body">';
+        (co.projects || []).forEach(function (pr, ri) { inner += projectA(pr, cp + '.projects.' + ri); });
+        inner += addBlock(cp + '.projects', '프로젝트') + '</div>';
+        return '<article class="a-company ed-block" id="' + esc(co.anchor) + '" data-block="' + esc(cp) + '">' + tools(cp) +
+          '<header class="a-company__head"><h3 class="a-company__name">' + T(cp + '.name', cp + '.name', co.name, co.name) + '</h3>' +
+          '<p class="a-company__role">' + T(cp + '.role_ko', cp + '.role_en', co.role_ko, co.role_en) + '</p></header>' +
+          inner + '</article>';
+      }).join('') + addBlock('career.companies', '회사') + '</div></section>';
+
+    var next = '<section class="a-sec a-sec--last" id="next"><div class="a-wrap"><div class="a-card a-cta">' +
+      '<p class="a-kicker">' + U('want_more') + '</p>' +
+      '<p class="a-cta__copy">' + T('career.next.copy_ko', 'career.next.copy_en', k.next.copy_ko, k.next.copy_en) + '</p>' +
+      '<div class="a-cta__row">' +
+        '<a class="a-pill a-pill--solid" href="portfolio.html">→ ' + U('btn_portfolio') + '</a>' +
+        '<a class="a-pill a-pill--solid" href="mailto:' + esc(c.meta.email) + '">✉ ' + U('btn_email') + '</a>' +
+        '<a class="a-pill" href="resume.html">← ' + U('btn_resume') + '</a>' +
+      '</div></div></div></section>';
+
+    return coverA(c, 'nav_career', 'highlights') + highlights + overview + detail + next;
+  }
+
+  /* ── PORTFOLIO · A ── */
+  function resultsA(r, basePath) {
+    if ((!r || !r.items || !r.items.length) && !OPT.edit) return '';
+    var items = (r && r.items) || [];
+    return '<div class="a-results">' + items.map(function (it, i) {
+      var p = basePath + '.items.' + i;
+      return '<div class="a-result ed-block" data-block="' + esc(p) + '">' + tools(p) +
+        '<div class="a-result__value">' + T(p + '.value_ko', p + '.value_en', it.value_ko, it.value_en) + '</div>' +
+        '<div class="a-result__label">' + T(p + '.label_ko', p + '.label_en', it.label_ko, it.label_en) + '</div>' +
+        ((has(it.sub_ko) || has(it.sub_en) || OPT.edit) ?
+          '<div class="a-result__sub">' + T(p + '.sub_ko', p + '.sub_en', it.sub_ko, it.sub_en) + '</div>' : '') +
+        '</div>';
+    }).join('') + '</div>' + addBlock(basePath + '.items', '숫자');
+  }
+
+  function galleryA(items, basePath) {
+    if (!items || !items.length) return OPT.edit ? addBlock(basePath, '사진') : '';
+    return '<ul class="a-gal">' + items.map(function (g, i) {
+      var p = basePath + '.' + i;
+      return '<li class="ed-photo" data-block="' + esc(p) + '">' +
+        (OPT.edit ? '<div class="ed-tools" data-row="' + esc(basePath) + '"><button type="button" data-act="del">삭제</button></div>' : '') +
+        '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '"' +
+        (OPT.edit ? ' data-img="' + esc(p + '.src') + '"' : ' loading="lazy"') + '>' +
+        (OPT.edit ? '<div class="ed-imgbar"><button type="button" data-img="' + esc(p + '.src') + '">사진 교체</button></div>' : '') +
+        '</li>';
+    }).join('') + '</ul>' + (OPT.edit ? addBlock(basePath, '사진') : '');
+  }
+
+  function portfolioA(c) {
+    var p = c.portfolio;
+    var cases = p.cases || [];
+
+    var hero = '<section class="a-hero" id="hero">' +
+      '<div class="a-hero__inner">' + aPhotoCircle(c, 'a-hero__photo--lg') +
+        '<div class="a-hero__text">' +
+          '<span class="a-tag">' + T('meta.role', 'meta.role', c.meta.role, c.meta.role) + '</span>' +
+          '<h1 class="a-hero__name">' + U('nav_portfolio') + '</h1>' +
+          (OPT.edit ? '' : '<p class="a-hero__name-en" data-lang-ko>' + esc(c.meta.name_ko) + ' · ' + esc(c.meta.name_en) + '</p>') +
+          '<p class="a-hero__sub">' + T('portfolio.hero.sub_ko', 'portfolio.hero.sub_en', p.hero.sub_ko, p.hero.sub_en) + '</p>' +
+        '</div></div>' +
+      '<a class="a-scroll" href="#overview" aria-label="아래로"><span>' + U('a_scroll') + '</span><i aria-hidden="true"></i></a>' +
+      '</section>';
+
+    function chipFor(href) {
+      var idx = cases.findIndex(function (x) { return '#' + x.id === href; });
+      return '<a class="a-chip" href="' + esc(href) + '">Case ' + (CIRCLED[idx] || '') + '</a>';
+    }
+
+    var checks = '<section class="a-sec a-sec--tight" id="checkpoints"><div class="a-wrap">' +
+      aHead('a_checkpoints', U('key_checkpoints') + '<span class="accent">.</span>') +
+      '<ol class="a-checks" role="list">' + (p.hero.checkpoints || []).map(function (cp, i) {
+        var path = 'portfolio.hero.checkpoints.' + i;
+        return '<li class="a-check ed-block" data-block="' + esc(path) + '">' + tools(path) +
+          '<span class="a-check__num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="a-check__text">' + T(path + '.text_ko', path + '.text_en', cp.text_ko, cp.text_en) + '</span>' +
+          '<span class="a-check__cases">' + (cp.cases || []).map(chipFor).join('') + '</span></li>';
+      }).join('') + '</ol>' + addBlock('portfolio.hero.checkpoints', '체크포인트') + '</div></section>';
+
+    var overview = '<section class="a-sec" id="overview"><div class="a-wrap">' +
+      aHead('a_overview', 'Overview<span class="accent">.</span>') +
+      (p.overview || []).map(function (g, gi) {
+        var gp = 'portfolio.overview.' + gi;
+        return '<div class="a-group ed-block" data-block="' + esc(gp) + '">' + tools(gp) +
+          '<div class="a-group__head"><h3 class="a-group__title">' + T(gp + '.title', gp + '.title', g.title, g.title) + '</h3>' +
+          '<p class="a-group__desc">' + T(gp + '.desc_ko', gp + '.desc_en', g.desc_ko, g.desc_en) + '</p></div>' +
+          '<div class="a-grid a-grid--2">' + (g.cards || []).map(function (card, ci) {
+            var cp = gp + '.cards.' + ci;
+            var inner = '<div class="a-ov__visual" style="background-image:url(\'' + esc(card.image) + '\')">' +
+              '<span class="a-ov__mark">' + raw(card.mark) + '</span>' +
+              (card.href ? '<span class="a-ov__arrow" aria-label="자세히">↗</span>' : '') + '</div>' +
+              '<div class="a-ov__body"><div class="a-ov__top"><span class="a-ov__num">' + T(cp + '.num', cp + '.num', card.num, card.num) + '</span>' +
+              '<span class="a-ov__date">' + T(cp + '.date', cp + '.date', card.date, card.date) + '</span></div>' +
+              '<div class="a-ov__cat">' + T(cp + '.category_ko', cp + '.category_en', card.category_ko, card.category_en) + '</div>' +
+              '<h4 class="a-ov__name">' + T(cp + '.title_ko', cp + '.title_en', card.title_ko, card.title_en) + '</h4>' +
+              '<ul class="a-ov__list">' + Litems(cp + '.summary_ko', cp + '.summary_en', card.summary_ko, card.summary_en) + '</ul>' +
+              '<div class="a-ov__results"><span class="a-ov__results-label">' + T(cp + '.results_label', cp + '.results_label', card.results_label || 'Results', card.results_label || 'Results') + '</span>' +
+              '<ul class="a-ov__list a-ov__list--result">' + Litems(cp + '.results_ko', cp + '.results_en', card.results_ko, card.results_en) + '</ul></div></div>';
+            return '<article class="a-card a-ov ed-block" data-block="' + esc(cp) + '">' + tools(cp) + imgBar(cp + '.image', '썸네일 교체') +
+              (card.href ? '<a class="a-ov__link" href="' + esc(card.href) + '">' + inner + '</a>' : inner) + '</article>';
+          }).join('') + '</div>' + addBlock(gp + '.cards', '카드') + '</div>';
+      }).join('') + addBlock('portfolio.overview', '묶음') + '</div></section>';
+
+    var caseHtml = '<section class="a-sec" id="case-studies"><div class="a-wrap">' +
+      aHead('a_cases', 'Case Studies<span class="accent">.</span>') +
+      cases.map(function (cs, ci) {
+        var cp = 'portfolio.cases.' + ci;
+        var stages = (cs.stages || []).map(function (st, si) {
+          var sp = cp + '.stages.' + si;
+          var subs = (st.subs || []).map(function (s, bi) {
+            var bp = sp + '.subs.' + bi;
+            return '<div class="a-sub ed-block" data-block="' + esc(bp) + '">' + tools(bp) +
+              ((has(s.title_ko) || has(s.title_en) || OPT.edit) ?
+                '<h4 class="a-sub__title">' + T(bp + '.title_ko', bp + '.title_en', s.title_ko, s.title_en) + '</h4>' : '') +
+              Litems(bp + '.paras_ko', bp + '.paras_en', s.paras_ko, s.paras_en, 'p', 'a-sub__p') +
+              (((s.bullets_ko && s.bullets_ko.length) || (s.bullets_en && s.bullets_en.length) || OPT.edit) ?
+                '<ul class="a-sub__list">' + Litems(bp + '.bullets_ko', bp + '.bullets_en', s.bullets_ko, s.bullets_en) + '</ul>' : '') +
+              galleryA(s.gallery, bp + '.gallery') +
+              (s.results || OPT.edit ? resultsA(s.results, bp + '.results') : '') +
+              '</div>';
+          }).join('');
+          return '<div class="a-phase ed-block" data-block="' + esc(sp) + '">' + tools(sp) +
+            '<div class="a-phase__head"><span class="a-phase__num">' + T(sp + '.num', sp + '.num', st.num, st.num) + '</span>' +
+            '<span class="a-phase__tag">' + T(sp + '.tag_ko', sp + '.tag_en', st.tag_ko, st.tag_en) + '</span></div>' +
+            '<div class="a-phase__body">' + subs + addBlock(sp + '.subs', '내용') + '</div></div>';
+        }).join('');
+        return '<article class="a-case ed-block" id="' + esc(cs.id) + '" data-block="' + esc(cp) + '">' + tools(cp) +
+          '<div class="a-case__hero ed-photo">' + img(cp + '.hero', cs.hero, cs.hero_alt, '') +
+            imgBar(cp + '.hero', '대표 이미지 교체') +
+            '<span class="a-case__mark">' + T(cp + '.mark', cp + '.mark', cs.mark, cs.mark) + '</span></div>' +
+          '<div class="a-case__body">' +
+            '<header class="a-case__head"><span class="a-case__num">' + esc(cs.num) + '</span>' +
+            '<h3 class="a-case__title">' + T(cp + '.title_ko', cp + '.title_en', cs.title_ko, cs.title_en) + '</h3></header>' +
+            ((cs.meta && cs.meta.length) || OPT.edit ? '<div class="a-case__meta">' + (cs.meta || []).map(function (m, mi) {
+              var mp = cp + '.meta.' + mi;
+              return '<div class="a-meta ed-block" data-block="' + esc(mp) + '">' + tools(mp) +
+                '<span class="a-meta__label">' + T(mp + '.label_ko', mp + '.label_en', m.label_ko, m.label_en) + '</span>' +
+                '<span class="a-meta__value">' + T(mp + '.value_ko', mp + '.value_en', m.value_ko, m.value_en) + '</span></div>';
+            }).join('') + '</div>' : '') +
+            stages + addBlock(cp + '.stages', '단계') +
+          '</div></article>';
+      }).join('') + addBlock('portfolio.cases', '케이스 스터디') + '</div></section>';
+
+    var how = '<section class="a-sec" id="how-i-work"><div class="a-wrap">' +
+      aHead('a_how', U('sec_how') + '<span class="accent">.</span>') +
+      '<div class="a-card a-how"><div class="a-how__intro">' +
+        Litems('portfolio.how.intro_ko', 'portfolio.how.intro_en', p.how.intro_ko, p.how.intro_en, 'p') + '</div></div>' +
+      (p.how.pillars || []).map(function (pl, pi) {
+        var pp = 'portfolio.how.pillars.' + pi;
+        var cols = pl.cols || 4;
+        return '<div class="a-pillar ed-block" data-block="' + esc(pp) + '">' + tools(pp) +
+          '<h3 class="a-pillar__title">' + T(pp + '.title_ko', pp + '.title_en', pl.title_ko, pl.title_en) + '</h3>' +
+          ((has(pl.intro_ko) || has(pl.intro_en) || OPT.edit) ?
+            '<p class="a-pillar__intro">' + T(pp + '.intro_ko', pp + '.intro_en', pl.intro_ko, pl.intro_en) + '</p>' : '') +
+          '<div class="a-steps" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr));">' +
+          (pl.cards || []).map(function (cd, cdi) {
+            var cdp = pp + '.cards.' + cdi;
+            return '<div class="a-step ed-block" data-block="' + esc(cdp) + '">' + tools(cdp) +
+              '<span class="a-step__label">' + T(cdp + '.label', cdp + '.label', cd.label, cd.label) + '</span>' +
+              '<div class="a-step__name">' + T(cdp + '.name_ko', cdp + '.name_en', cd.name_ko, cd.name_en) + '</div>' +
+              '<div class="a-step__desc">' + T(cdp + '.desc_ko', cdp + '.desc_en', cd.desc_ko, cd.desc_en) + '</div></div>';
+          }).join('') + '</div>' + addBlock(pp + '.cards', '카드') + '</div>';
+      }).join('') + addBlock('portfolio.how.pillars', '묶음') + '</div></section>';
+
+    var cl = p.closing;
+    var closing = '<section class="a-sec a-sec--last" id="closing"><div class="a-wrap">' +
+      aHead('a_contact', U('sec_closing') + '<span class="accent">.</span>') +
+      '<p class="a-closing__lead">' + T('portfolio.closing.lead_ko', 'portfolio.closing.lead_en', cl.lead_ko, cl.lead_en) + '</p>' +
+      '<h3 class="a-closing__thesis">' + T('portfolio.closing.thesis_ko', 'portfolio.closing.thesis_en', cl.thesis_ko, cl.thesis_en) + '</h3>' +
+      aContactGrid(c) +
+      '<div class="a-contact__foot">' +
+        '<span class="a-contact__status"><i class="a-dot" aria-hidden="true"></i>' +
+          T('portfolio.closing.status_ko', 'portfolio.closing.status_en', cl.status_ko, cl.status_en) + '</span>' +
+        '<span class="a-contact__sign">' + T('meta.name_ko', 'meta.name_en', c.meta.name_ko, c.meta.name_en) + ' · ' + esc(c.meta.year) + '</span>' +
+      '</div>' +
+      '<div class="a-cta__row">' +
+        '<a class="a-pill a-pill--solid" href="resume.html">→ ' + U('btn_resume_view') + '</a>' +
+        '<a class="a-pill" href="career.html">→ ' + U('btn_career_short') + '</a>' +
+        '<a class="a-pill" href="#hero">↑ ' + U('btn_top') + '</a>' +
+      '</div>' +
+      '<div class="a-closing__finale"><hr><span>End</span><span>·</span><span>' + esc(c.meta.year) + '</span></div>' +
+      '<div class="closing__toast" id="closing-toast" aria-live="polite">' + U('email_copied') + '</div>' +
+      '</div></section>';
+
+    return hero + checks + overview + caseHtml + how + closing;
+  }
+
   /* ───────── page composition ───────── */
-  var BODY = { home: home, resume: resume, career: career, portfolio: portfolio };
+  var BODY = {
+    home: function (c) { return isA() ? homeA(c) : home(c); },
+    resume: function (c) { return isA() ? resumeA(c) : resume(c); },
+    career: function (c) { return isA() ? careerA(c) : career(c); },
+    portfolio: function (c) { return isA() ? portfolioA(c) : portfolio(c); }
+  };
   var PAGE_OF_CLASS = { 'page-index': 'home', 'page-resume': 'resume', 'page-career': 'career', 'page-portfolio': 'portfolio' };
 
   function pageHTML(page, c) {
     DATA = c || {};
+    LAYOUT = (c && c.meta && c.meta.layout) || 'showcase';
     var body = BODY[page] ? BODY[page](c) : '';
-    return header(c, page) + rail(c, page) + body + footer(c);
+    return header(c, page) + rail(c, page) + body + footer(c) + aFloat(c, page);
   }
 
   function currentPage() {

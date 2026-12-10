@@ -138,6 +138,27 @@
       update();
     })();
 
+    /* layout A floating pill index */
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.a-float__sections a[data-target]'));
+      if (!links.length) return;
+      var pairs = [];
+      links.forEach(function (a) {
+        var t = document.getElementById(a.getAttribute('data-target'));
+        if (t) pairs.push({ link: a, section: t });
+      });
+      if (!pairs.length) return;
+      function update() {
+        var y = window.scrollY + window.innerHeight * 0.35;
+        var active = 0;
+        pairs.forEach(function (p, i) { if (p.section.offsetTop <= y) active = i; });
+        pairs.forEach(function (p, i) { p.link.classList.toggle('is-active', i === active); });
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
     /* lightbox */
     (function () {
       var box = document.getElementById('lightbox');

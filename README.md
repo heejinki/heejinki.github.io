@@ -17,4 +17,4 @@
 - `assets/img/` — 사진. 관리자에서 올린 사진은 `assets/img/uploads/`에 저장
 
 테마 5종: Noir Amber · Editorial Cream · Midnight Gold · Deep Forest · Charcoal Cobalt
-레이아웃 3종: A Editorial Index · B Split Studio · C Showcase Grid
+레이아웃 3종: A Circle Studio(원형 히어로·필 내비·라운드 카드) · B Split Studio · C Showcase Grid

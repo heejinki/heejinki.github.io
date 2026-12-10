@@ -2792,6 +2792,82 @@
   "footer_right": {
    "ko": "heejinki.github.io · 2026",
    "en": "heejinki.github.io · 2026"
+  },
+  "a_profile": {
+   "ko": "프로필",
+   "en": "Profile"
+  },
+  "a_about": {
+   "ko": "소개",
+   "en": "About"
+  },
+  "a_contents": {
+   "ko": "콘텐츠",
+   "en": "Contents"
+  },
+  "a_contact": {
+   "ko": "연락",
+   "en": "Contact"
+  },
+  "a_brands": {
+   "ko": "브랜드",
+   "en": "Brands"
+  },
+  "a_numbers": {
+   "ko": "숫자",
+   "en": "Numbers"
+  },
+  "a_strengths": {
+   "ko": "강점",
+   "en": "Strengths"
+  },
+  "a_experience": {
+   "ko": "경력",
+   "en": "Experience"
+  },
+  "a_education": {
+   "ko": "학력",
+   "en": "Education"
+  },
+  "a_credentials": {
+   "ko": "자격·관심",
+   "en": "Credentials"
+  },
+  "a_highlights": {
+   "ko": "주요 성과",
+   "en": "Highlights"
+  },
+  "a_company": {
+   "ko": "회사",
+   "en": "Company"
+  },
+  "a_projects": {
+   "ko": "프로젝트",
+   "en": "Projects"
+  },
+  "a_overview": {
+   "ko": "개요",
+   "en": "Overview"
+  },
+  "a_cases": {
+   "ko": "케이스 스터디",
+   "en": "Case Studies"
+  },
+  "a_how": {
+   "ko": "일하는 방식",
+   "en": "How I Work"
+  },
+  "a_checkpoints": {
+   "ko": "핵심 포인트",
+   "en": "Key Points"
+  },
+  "a_scroll": {
+   "ko": "스크롤",
+   "en": "Scroll"
+  },
+  "a_copy": {
+   "ko": "클릭하여 복사",
+   "en": "Click to copy"
   }
  }
 }
