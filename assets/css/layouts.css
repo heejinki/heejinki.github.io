@@ -217,3 +217,7 @@ html[data-layout="showcase"] .mag-footer {
   html[data-layout="showcase"] .overview-grid,
   html[data-layout="showcase"] .overview-grid--two { grid-template-columns: 1fr; }
 }
+
+/* Showcase already carries the portrait in the hero: no second copy in Introduction */
+html[data-layout="showcase"] .intro__portrait { display: none; }
+html[data-layout="showcase"] .intro__grid { grid-template-columns: 1fr; }
