@@ -409,3 +409,7 @@ body.is-editing { padding-bottom: 84px; }
 /* In the editor the header language pill is replaced by the admin bar controls */
 body.is-editing .mag-lang { display: none; }
 body.is-editing .mag-header__toggle { pointer-events: none; opacity: .35; }
+
+/* Language visibility (all pages, all layouts) */
+html[data-lang="ko"] [data-lang-en] { display: none !important; }
+html[data-lang="en"] [data-lang-ko] { display: none !important; }
