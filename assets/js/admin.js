@@ -514,9 +514,10 @@
 
   if (!state.content) {
     var loader = state.token
-      ? loadFromGitHub().then(function () {
+      ? loadFromGitHub().then(function (c) {
           state.connected = true;
           $('#conn-state').textContent = '연결됨 · ' + REPO;
+          return c;
         }).catch(function () {
           state.connected = false;
           $('#conn-state').textContent = '토큰 확인 필요 · 보기 모드';
