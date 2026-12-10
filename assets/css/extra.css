@@ -150,3 +150,12 @@ html[data-lang="en"] [data-lang-ko] { display: none; }
 @media (min-width: 881px) {
   .mag-header { position: sticky; top: 0; z-index: 100; background: var(--bg); }
 }
+
+/* Stat grid: keep the 3-up variant from overflowing on small screens */
+@media (max-width: 880px) {
+  .stat-grid.stat-grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 420px) {
+  .stat-grid, .stat-grid.stat-grid-3, .stat-grid.stat-grid-5 { grid-template-columns: 1fr; }
+  .stat-cell { padding: 18px 16px; }
+}
