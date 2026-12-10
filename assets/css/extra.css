@@ -1,0 +1,128 @@
+/* ─────────────────────────────────────────────
+   Shared overrides & additions
+   Loaded after each page's magazine stylesheet.
+   ───────────────────────────────────────────── */
+
+/* Language pill as buttons (same look as reference's KO/EN links) */
+.mag-lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 3px;
+}
+.mag-lang button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  padding: 5px 13px;
+  border-radius: 999px;
+  color: var(--graphite);
+  transition: color .15s ease, background .15s ease;
+}
+.mag-lang button:hover { color: var(--ink); }
+.mag-lang button[aria-current="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+.mag-lang .sep { display: none; }
+
+/* Brand / project wordmarks used inside logo frames */
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(15px, 1.7vw, 22px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: .95;
+  text-align: center;
+  line-height: 1.25;
+}
+.brand-mark--ko {
+  font-family: var(--font-ko), var(--font-display);
+  letter-spacing: .08em;
+  font-weight: 800;
+}
+
+/* Images inside case heroes */
+.case__hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.case__hero--contain { background: #0B0B0B; }
+.case__hero--contain img { object-fit: contain; }
+
+/* Case photo grid: lightbox cue */
+.case__photo-grid li { position: relative; }
+.case__photo-grid li::after {
+  content: '↗';
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity .2s;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+}
+.case__photo-grid li:hover::after { opacity: .9; }
+
+/* Overview card visuals (image on the card) */
+.ov-card__visual { background-size: cover; background-position: center; }
+.ov-card__visual-mark {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0,0,0,.45);
+  border: 1px solid rgba(255,255,255,.28);
+  padding: 5px 10px;
+  backdrop-filter: blur(2px);
+}
+
+/* Small screens: keep the display type from overflowing */
+@media (max-width: 700px) {
+  .cover__title { font-size: clamp(44px, 13.5vw, 84px); letter-spacing: -0.03em; }
+  .toc__menu-title { font-size: clamp(38px, 11.5vw, 76px); }
+  .intro__title { font-size: clamp(40px, 12vw, 76px); }
+  .hero__title { font-size: clamp(44px, 13vw, 80px); }
+  .section-title { font-size: clamp(38px, 12vw, 74px); }
+  .case__title { font-size: clamp(28px, 7.5vw, 40px); }
+  .mag-header { gap: 10px; }
+  .mag-lang { padding: 2px; }
+  .mag-lang button { padding: 4px 9px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .cover__title { font-size: 13vw; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+
+/* Print */
+@media print {
+  .mag-header, .mag-footer, .indicator, .next-step, .closing__ctas { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+}
+
+/* Home cover: keep the two display lines inside the viewport */
+.page-index .cover__title { font-size: clamp(40px, 8.4vw, 148px); letter-spacing: -0.035em; }
+@media (max-width: 700px) {
+  .page-index .cover__title { font-size: clamp(34px, 10.5vw, 64px); }
+}

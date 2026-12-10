@@ -1,0 +1,753 @@
+
+:root {
+  --bg: #0F0F0F;
+  --bg-soft: #1A1A1A;
+  --paper: #F2EDE3;
+  --paper-on-dark: #FFFFFF;
+  --ink: #FFFFFF;
+  --graphite: #8A857C;
+  --hairline: #2A2A2A;
+  --accent: #E07A1F;
+
+  /* 인덱스 정렬: 타이틀 좌측 = 본문 좌측 baseline */
+  --idx-col: 40px;
+  --idx-gap: 32px;
+
+  --font-display: 'Onest', 'Inter', 'Pretendard', sans-serif;
+  --font-body: 'Inter', 'Pretendard', sans-serif;
+  --font-ko: 'Pretendard', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 0; top: 0; padding: 1rem; background: #fff; color: #000; z-index: 1000; }
+
+/* ─────── Magazine Header ─────── */
+.mag-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3vw;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mag-header__brand { font-weight: 700; color: var(--accent); }
+.mag-header__brand .dot { font-size: 12px; }
+.mag-header__nav { display: flex; gap: 28px; }
+.mag-header__nav a {
+  color: var(--graphite);
+  transition: color .15s;
+}
+.mag-header__nav a:hover,
+.mag-header__nav a[aria-current="true"] { color: var(--ink); }
+.mag-lang { display: flex; gap: 8px; align-items: center; }
+.mag-lang button {
+  background: transparent; border: 0;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.mag-lang button[aria-current="true"] { color: var(--accent); font-weight: 700; }
+.mag-lang .sep { color: var(--hairline); }
+
+/* ─────── HERO 1 — Magazine Cover ─────── */
+.cover {
+  min-height: 80vh;
+  padding: 2vw 3vw 4rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+}
+
+/* 좌측 수직 라벨 */
+.cover__side {
+  position: absolute;
+  left: 1.5vw;
+  top: 50%;
+  transform: rotate(-90deg) translateX(50%);
+  transform-origin: left center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--graphite);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cover__side::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--graphite);
+}
+
+/* 우측 상단 페이지 번호 */
+.cover__page-num {
+  position: absolute;
+  top: 1.5vw;
+  right: 3vw;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cover__page-num::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+
+/* 가로 라인 */
+.cover__line {
+  height: 1px;
+  background: var(--hairline);
+  border: 0;
+  margin: 0;
+}
+.cover__line--top { margin: 0 0 4vh; }
+.cover__line--bottom { margin: 4vh 0 0; }
+
+.cover__title-wrap {
+  display: grid;
+  grid-template-columns: var(--idx-col) 1fr;
+  gap: var(--idx-gap);
+  align-items: start;
+}
+.cover__title-wrap .num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  padding-top: 16px;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cover__title-wrap .num::after {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--accent);
+  margin-top: 6px;
+}
+
+.cover__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(60px, 10.5vw, 184px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Byline (Cover 하단 좌측) */
+.cover__byline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cover__byline .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+.cover__byline .name {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.cover__title .line { display: block; }
+.cover__title .accent { color: var(--accent); }
+
+.cover__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 2rem;
+}
+.cover__contacts {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 6px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  max-width: 480px;
+}
+.cover__contacts dt {
+  color: var(--graphite);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cover__contacts dd { color: var(--ink); margin: 0; }
+.cover__contacts dd a { color: var(--ink); text-decoration: none; }
+.cover__contacts dd a:hover { color: var(--accent); }
+
+.cover__lede {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.cover__lede strong { color: var(--ink); font-weight: 600; }
+
+/* ─────── Page Divider ─────── */
+.divider {
+  border-top: 1px solid var(--hairline);
+  margin: 0 3vw;
+}
+
+/* ─────── HERO 2 — Index / Table of Contents ─────── */
+.toc {
+  padding: 4rem 3vw 6rem;
+  position: relative;
+}
+.toc__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.toc__lede {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--graphite);
+  max-width: 540px;
+  line-height: 1.65;
+  margin-bottom: 3rem;
+}
+.toc__lede strong { color: var(--ink); font-weight: 600; }
+
+.toc__item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color .15s, padding .15s;
+}
+.toc__item:hover { color: var(--accent); padding-left: 8px; }
+.toc__item .num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.toc__item .arrow { margin-left: auto; opacity: 0.5; }
+
+/* ─────── HERO 3 — Introduction ─────── */
+.intro {
+  padding: 4rem 3vw 6rem;
+  position: relative;
+}
+.intro__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 2rem;
+}
+.intro__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, 9vw, 144px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: 3.5rem;
+  white-space: nowrap;
+}
+@media (max-width: 880px) {
+  .intro__title { white-space: normal; font-size: clamp(48px, 12vw, 88px); }
+}
+.intro__title .accent { color: var(--accent); }
+
+.intro__grid {
+  display: grid;
+  grid-template-columns: 0.7fr 1.5fr;
+  gap: 3rem;
+  align-items: start;
+}
+.intro__portrait {
+  aspect-ratio: 4/5;
+  background: #1A1A1A;
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  position: relative;
+}
+.intro__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(8%) contrast(1.02);
+}
+
+.intro__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(40px, 4vw, 56px);
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.intro__name .accent { color: var(--accent); }
+.intro__role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 2rem;
+}
+.intro__body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--paper-on-dark);
+  max-width: 880px;
+}
+.intro__body p { margin-bottom: 1.1em; }
+.intro__body p:last-child { margin-bottom: 0; }
+.intro__body[data-lang-en] {
+  line-height: 1.45;
+}
+.intro__body[data-lang-en] p { margin-bottom: 0.5em; }
+.intro__body[data-lang-en] p.land { margin-top: 1.2em; }
+.intro__body .land {
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+/* ─────── Footer ─────── */
+.mag-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 3vw;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  border-top: 1px solid var(--hairline);
+}
+.mag-footer a:hover { color: var(--accent); }
+
+/* ─────── data-lang 토글 ─────── */
+html[data-lang="ko"] [data-lang-en] { display: none; }
+html[data-lang="en"] [data-lang-ko] { display: none; }
+
+/* ─────── 반응형 ─────── */
+@media (max-width: 880px) {
+  .cover__title { font-size: clamp(80px, 24vw, 200px); }
+  .cover__bottom { grid-template-columns: 1fr; gap: 1.5rem; }
+  .intro__title { font-size: clamp(56px, 14vw, 96px); }
+    .intro__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .mag-header__nav { display: none; }
+  .mag-header { padding: 1rem 5vw; }
+  .cover { padding: 1rem 5vw 3rem; }
+  .toc, .intro { padding: 3rem 5vw 4rem; }
+}
+
+
+/* ─────── Contact Modal ─────── */
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.contact-modal[aria-hidden="false"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.contact-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.contact-modal__inner {
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+  transform: translateY(8px);
+  transition: transform 0.25s ease;
+}
+.contact-modal[aria-hidden="false"] .contact-modal__inner {
+  transform: translateY(0);
+}
+.contact-modal__close {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: var(--paper-on-dark);
+  font-size: 18px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  padding: 8px 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+.contact-modal__close:hover { opacity: 1; }
+
+/* Contact Card (모달 안) — portfolio closing card 동일 디자인 */
+.contact-card {
+  background: var(--bg-card, #161616);
+  border: 1px solid var(--hairline);
+  padding: 28px 32px 32px;
+}
+.contact-card__topline {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 20px;
+}
+.contact-card__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 32px;
+}
+.contact-card__cell--full { grid-column: 1 / -1; }
+.contact-card__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.contact-card__value {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.contact-card__sub {
+  color: var(--graphite);
+  font-size: 14px;
+  margin-left: 4px;
+}
+.contact-card__pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+  animation: pulse 2s infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+.contact-card__email-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.contact-card__email {
+  word-break: break-all;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+.contact-card__copy {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--paper-on-dark);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.contact-card__copy:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.contact-card__copy.is-copied {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.contact-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+  transition: color 0.15s;
+}
+.contact-card__link:hover { color: var(--accent); }
+.contact-card__arrow {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+/* Toast (fixed 하단 중앙) */
+.contact-toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 1100;
+  box-shadow: 0 8px 32px rgba(224, 122, 31, 0.35);
+}
+.contact-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 버튼 텍스트 변신 (평소 / 복사됨) */
+.contact-card__copy { position: relative; min-width: 80px; }
+.contact-card__copy-default,
+.contact-card__copy-done {
+  display: inline-block;
+  transition: opacity 0.2s;
+}
+.contact-card__copy-done { display: none; }
+.contact-card__copy.is-copied .contact-card__copy-default { display: none; }
+.contact-card__copy.is-copied .contact-card__copy-done { display: inline-block; }
+
+@media (max-width: 700px) {
+  .cover__title-wrap { display: block; }
+  .cover__title-wrap .num { padding-top: 0; margin-bottom: 10px; display: block; }
+  .cover__bottom { padding-left: 0; }
+  .cover__contacts { grid-template-columns: 84px 1fr; column-gap: 16px; max-width: 100%; }
+  .cover__sub, .cover__proof, .cover__brands, .cover__bottom, .intro__grid { margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .contact-card { padding: 22px 20px 24px; }
+  .contact-card__grid { grid-template-columns: 1fr; gap: 14px; }
+  .contact-modal__close { top: -32px; }
+}
+
+
+/* ─────── Mobile Hamburger Menu ─────── */
+.mag-header__toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+.mag-header__toggle-icon,
+.mag-header__toggle-icon::before,
+.mag-header__toggle-icon::after {
+  display: block;
+  position: absolute;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.25s, opacity 0.25s, top 0.25s;
+}
+.mag-header__toggle-icon { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.mag-header__toggle-icon::before { content: ''; top: -6px; left: 0; }
+.mag-header__toggle-icon::after { content: ''; top: 6px; left: 0; }
+.mag-header__toggle[aria-expanded="true"] .mag-header__toggle-icon { background: transparent; }
+.mag-header__toggle[aria-expanded="true"] .mag-header__toggle-icon::before { top: 0; transform: rotate(45deg); }
+.mag-header__toggle[aria-expanded="true"] .mag-header__toggle-icon::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 880px) {
+  .mag-header { position: relative; flex-wrap: wrap; }
+  .mag-header__toggle { display: block; margin-left: auto; order: 5; }
+  .mag-header__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg, #0F0F0F);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    flex-direction: column;
+    padding: 20px 5vw;
+    gap: 16px;
+    z-index: 100;
+    align-items: flex-start;
+  }
+  .mag-header__nav.is-open { display: flex !important; }
+  .mag-header__nav a { font-size: 15px; }
+}
+
+/* Cover 서브카피 + 증거 바 (2026-07-07) */
+.cover__sub { margin: 26px 0 0; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.65; color: var(--ink, #111); opacity: .78; word-break: keep-all; }
+.cover__proof { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; }
+.cover__proof li { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; opacity: .85; white-space: nowrap; }
+.cover__brands { margin: 22px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; line-height: 1.9; }
+
+
+
+/* TOC 빅 메뉴 (2026-07-07 v3): 타이틀 자리를 메뉴가 차지. 타이포 스펙 = 기존 toc__title과 동일. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toc__menu { list-style: none; margin: 0; padding: 0; }
+.toc__menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 2.5vw, 32px);
+  padding: clamp(20px, 3vw, 36px) 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink);
+  text-decoration: none;
+}
+.toc__menu .toc__menu-item:last-of-type { border-bottom: 1px solid var(--hairline); }
+.toc__menu-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.toc__menu-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, 9vw, 144px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  transition: color .18s ease;
+  min-width: 0;
+}
+.toc__menu-title .accent { color: var(--accent); }
+.toc__menu-arrow {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 52px);
+  opacity: .3;
+  transition: transform .18s ease, opacity .18s ease, color .18s ease;
+  flex: 0 0 auto;
+}
+.toc__menu-item:hover .toc__menu-title { color: var(--accent); }
+.toc__menu-item:hover .toc__menu-arrow { opacity: 1; color: var(--accent); transform: translate(6px, -6px); }
+@media (max-width: 700px) {
+  .toc__menu-item { gap: 14px; padding: 18px 0; }
+  .toc__menu-title { font-size: clamp(44px, 12vw, 96px); }
+  .toc__menu-arrow { font-size: 24px; }
+}
+
+/* 언어 토글 필 (2026-07-07): 첫눈에 보이는 세그먼트 토글 */
+.mag-lang { border: 1px solid var(--hairline); border-radius: 999px; padding: 3px; gap: 2px; }
+.mag-lang button {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  padding: 5px 13px;
+  border-radius: 999px;
+  color: var(--graphite);
+  text-decoration: none;
+  transition: color .15s ease, background .15s ease;
+}
+.mag-lang button:hover { color: var(--ink); }
+.mag-lang button[aria-current="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+.mag-lang .sep { display: none; }
+
+/* ─────── 인덱스 좌측 정렬 규칙 (2026-07-23) ───────
+   타이틀은 인덱스 컬럼(N°xx) 옆에서 시작 → 본문도 동일 오프셋으로 들여써서 한 줄에 정렬 */
+.cover__sub,
+.cover__proof,
+.cover__brands,
+.cover__bottom,
+.intro__grid {
+  margin-left: calc(var(--idx-col) + var(--idx-gap));
+}
+/* TOC 메뉴: 인덱스 컬럼 폭·gap 통일 → 타이틀이 상단 타이틀과 같은 세로 라인 */
+.toc__menu-item { gap: var(--idx-gap); }
+.toc__menu-num { flex: 0 0 var(--idx-col); }
+
+@media (max-width: 700px) {
+  :root { --idx-col: 22px; --idx-gap: 14px; }
+}
