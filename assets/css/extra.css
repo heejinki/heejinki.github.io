@@ -126,3 +126,27 @@
 @media (max-width: 700px) {
   .page-index .cover__title { font-size: clamp(34px, 10.5vw, 64px); }
 }
+
+/* Language switching (all pages, including the portfolio stylesheet) */
+html[data-lang="ko"] [data-lang-en] { display: none; }
+html[data-lang="en"] [data-lang-ko] { display: none; }
+
+/* Skip link */
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 0; top: 0; padding: 1rem; background: #fff; color: #000; z-index: 1000; }
+
+/* Overview: two-up group for the "More Projects" cards */
+.overview-grid--two { grid-template-columns: repeat(2, 1fr); }
+.overview-grid--two .ov-card { min-height: 0; }
+@media (max-width: 1100px) { .overview-grid--two { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .overview-grid--two { grid-template-columns: 1fr; } }
+
+/* Section indicator: show the active section name only on hover, so it never
+   overlaps card text in the right margin */
+.indicator__dot.is-active .indicator__dot-label { opacity: 0; transform: translateX(6px); }
+.indicator__dot.is-active:hover .indicator__dot-label { opacity: 1; transform: translateX(0); }
+
+/* Uniform sticky header on desktop (home/portfolio match resume/career) */
+@media (min-width: 881px) {
+  .mag-header { position: sticky; top: 0; z-index: 100; background: var(--bg); }
+}

@@ -24,7 +24,8 @@
       var saved = localStorage.getItem(LANG_KEY);
       if (saved === 'ko' || saved === 'en') return saved;
     } catch (e) {}
-    return ((navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en';
+    var nav = (navigator.language || '').toLowerCase();
+    return nav.indexOf('en') === 0 ? 'en' : 'ko';
   }
 
   document.querySelectorAll('.mag-lang').forEach(function (group) {
