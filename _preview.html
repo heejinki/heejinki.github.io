@@ -41,8 +41,8 @@
   fetch('assets/data/content.json').then(function (r) { return r.json(); }).then(function (c) {
     content = c;
     frames.forEach(function (f) {
-      if (f.contentDocument && f.contentDocument.readyState === 'complete') prep(f);
-      else f.addEventListener('load', function () { prep(f); });
+      f.addEventListener('load', function () { prep(f); });
+      prep(f);
     });
   });
 })();
