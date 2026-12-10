@@ -11,8 +11,8 @@
   "domain": "heejinki.github.io",
   "year": "2026",
   "updated": "2026-12-11",
-  "theme": "noir",
-  "layout": "showcase"
+  "theme": "forest",
+  "layout": "editorial"
  },
  "home": {
   "cover": {
@@ -2522,7 +2522,7 @@
    "en": "Home"
   },
   "nav_resume": {
-   "ko": "Résumé",
+   "ko": "RESUME",
    "en": "Résumé"
   },
   "nav_career": {
