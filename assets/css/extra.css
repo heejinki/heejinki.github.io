@@ -386,3 +386,22 @@ body.is-editing { padding-bottom: 84px; }
   .mag-header, .mag-footer, .indicator, .next-step, .closing__ctas, .ed-pagebar { display: none !important; }
   body { background: #fff !important; color: #111 !important; }
 }
+
+/* Admin bar on phones: actions always visible on their own line */
+@media (max-width: 760px) {
+  body.is-editing { padding-bottom: 132px; }
+  .ed-pagebar { flex-wrap: wrap; row-gap: 8px; padding: 8px 10px; overflow: visible; }
+  .ed-spacer { display: none; }
+  .ed-pagebar > .ed-group:last-child {
+    order: -1; flex: 1 1 100%; justify-content: space-between;
+    border-left: 0; padding-left: 0; padding-bottom: 8px;
+    border-bottom: 1px solid #2A2A2A;
+  }
+  .ed-pagebar > .ed-group { border-left: 0; padding-left: 0; }
+  .ed-tabs, .ed-pagebar { scrollbar-width: none; }
+  .ed-save { padding: 8px 12px; }
+  .ed-status { display: none; }
+  #theme-group .ed-status, #layout-group .ed-status { display: none; }
+  .ed-pagebar > .ed-group:nth-child(2) { border-right: 1px solid #2A2A2A; padding-right: 8px; }
+  .ed-pagebar > .ed-group:nth-child(3) { border-right: 1px solid #2A2A2A; padding-right: 8px; }
+}
