@@ -1300,8 +1300,9 @@
           '<p class="b-proj__c">' + T(p + '.category_ko', p + '.category_en', card.category_ko, card.category_en) + '</p>' +
           '<ul class="b-proj__list">' + Litems(p + '.results_ko', p + '.results_en', card.results_ko, card.results_en) + '</ul>' +
           '<span class="b-proj__go">' + U('b_view_case') + ' ↗</span></div>';
+        var href = card.href && card.href.charAt(0) === '#' ? 'portfolio.html' + card.href : card.href;
         return '<article class="b-card b-proj ed-block" data-block="' + esc(p) + '">' + tools(p) + imgBar(p + '.image', '썸네일 교체') +
-          (card.href ? '<a class="b-proj__link" href="' + esc(card.href) + '">' + inner + '</a>' : inner) + '</article>';
+          (href ? '<a class="b-proj__link" href="' + esc(href) + '">' + inner + '</a>' : inner) + '</article>';
       }).join('') + '</div></div></section>';
 
     var timeline = '<section class="b-sec"><div class="b-wrap">' +
