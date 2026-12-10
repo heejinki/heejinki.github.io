@@ -827,10 +827,13 @@
       aHead('a_brands', U('sec_brands') + '<span class="accent">.</span>') +
       '<div class="a-grid a-grid--3">' + (r.brands || []).map(function (b, i) {
         var p = 'resume.brands.' + i;
+        var showName = OPT.edit || (has(b.name) && b.name !== b.mark);
+        var showSub = OPT.edit || (has(b.name_sub) && b.name_sub !== b.mark && b.name_sub !== b.name);
         return '<div class="a-card a-brand ed-block" data-block="' + esc(p) + '">' + tools(p) +
           '<div class="a-brand__mark"><span class="brand-mark' + (b.mark_style === 'ko' ? ' brand-mark--ko' : '') + '">' + raw(b.mark) + '</span></div>' +
-          '<div class="a-brand__name">' + T(p + '.name', p + '.name', b.name, b.name) +
-            (has(b.name_sub) ? '<span class="a-brand__sub">' + T(p + '.name_sub', p + '.name_sub', b.name_sub, b.name_sub) + '</span>' : '') + '</div>' +
+          ((showName || showSub) ? '<div class="a-brand__name">' +
+            (showName ? T(p + '.name', p + '.name', b.name, b.name) : '') +
+            (showSub ? '<span class="a-brand__sub">' + T(p + '.name_sub', p + '.name_sub', b.name_sub, b.name_sub) + '</span>' : '') + '</div>' : '') +
           '<div class="a-brand__period">' + T(p + '.period_ko', p + '.period_en', b.period_ko, b.period_en) + '</div>' +
           '<div class="a-brand__projects">' + T(p + '.projects_ko', p + '.projects_en', b.projects_ko, b.projects_en) + '</div>' +
           (has(b.note) ? '<div class="a-brand__note">' + T(p + '.note', p + '.note', b.note, b.note) + '</div>' : '') +
@@ -868,8 +871,8 @@
         return '<article class="a-tl__item ed-block" data-block="' + esc(p) + '">' + tools(p) +
           '<div class="a-tl__period">' + T(p + '.period_ko', p + '.period_en', j.period_ko, j.period_en) + '</div>' +
           '<h3 class="a-tl__company">' + esc(j.company) + '</h3>' +
-          '<p class="a-tl__meta">' + T(p + '.company_ko', p + '.company_en', j.company_ko, j.company_en) +
-            '<span class="a-tl__sep">·</span>' + T(p + '.role_ko', p + '.role_en', j.role_ko, j.role_en) + '</p>' +
+          '<p class="a-tl__role">' + T(p + '.role_ko', p + '.role_en', j.role_ko, j.role_en) + '</p>' +
+          '<p class="a-tl__meta">' + T(p + '.company_ko', p + '.company_en', j.company_ko, j.company_en) + '</p>' +
           list('duties_ko', 'duties_en', 'a-tl__list--duty') +
           list('results_ko', 'results_en', 'a-tl__list--result') +
           (((j.chips_ko && j.chips_ko.length) || (j.chips_en && j.chips_en.length) || OPT.edit) ?
@@ -881,8 +884,9 @@
       aHead('a_education', U('sec_education') + '<span class="accent">.</span>') +
       '<div class="a-list">' + (r.education || []).map(function (e, i) {
         var p = 'resume.education.' + i;
-        return '<div class="a-row ed-block" data-block="' + esc(p) + '">' + tools(p) +
-          '<span class="a-row__num">' + T(p + '.meta', p + '.meta', e.meta, e.meta) + '</span>' +
+        var em = has(e.meta) || OPT.edit;
+        return '<div class="a-row' + (em ? '' : ' a-row--plain') + ' ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          (em ? '<span class="a-row__num">' + T(p + '.meta', p + '.meta', e.meta, e.meta) + '</span>' : '') +
           '<div class="a-row__body"><h3 class="a-row__title">' + T(p + '.title_ko', p + '.title_en', e.title_ko, e.title_en) + '</h3>' +
           '<p class="a-row__desc">' + T(p + '.sub_ko', p + '.sub_en', e.sub_ko, e.sub_en) + '</p></div></div>';
       }).join('') + '</div>' + addBlock('resume.education', '학력') + '</div></section>';
@@ -891,8 +895,9 @@
       aHead('a_credentials', U('sec_more') + '<span class="accent">.</span>') +
       '<div class="a-list">' + (r.certs || []).map(function (x, i) {
         var p = 'resume.certs.' + i;
-        return '<div class="a-row ed-block" data-block="' + esc(p) + '">' + tools(p) +
-          '<span class="a-row__num">' + T(p + '.meta', p + '.meta', x.meta, x.meta) + '</span>' +
+        var xm = has(x.meta) || OPT.edit;
+        return '<div class="a-row' + (xm ? '' : ' a-row--plain') + ' ed-block" data-block="' + esc(p) + '">' + tools(p) +
+          (xm ? '<span class="a-row__num">' + T(p + '.meta', p + '.meta', x.meta, x.meta) + '</span>' : '') +
           '<div class="a-row__body"><h3 class="a-row__title">' + T(p + '.name_ko', p + '.name_en', x.name_ko, x.name_en) + '</h3>' +
           (has(x.sub) ? '<p class="a-row__desc">' + T(p + '.sub', p + '.sub', x.sub, x.sub) + '</p>' : '') + '</div></div>';
       }).join('') + '</div>' + addBlock('resume.certs', '자격·관심') + '</div></section>';
